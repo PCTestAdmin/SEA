@@ -13,7 +13,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-22b8cf?style=flat-square)](LICENSE)
 [![MCP](https://img.shields.io/badge/protocol-MCP-64748b?style=flat-square)](https://modelcontextprotocol.io/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
-[![Version](https://img.shields.io/badge/version-0.30.0%20prototype-0891b2?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.31.0%20prototype-0891b2?style=flat-square)](pyproject.toml)
 
 [Quick start](#quick-start) · [Showcase](#showcase) · [How it works](#how-it-works) · [Capabilities](#capabilities) · [Roadmap](#roadmap) · [FAQ](#faq)
 
@@ -292,6 +292,12 @@ sea relate-video-events page0.json page1.json --limit 50
 Or call MCP `relate_video_events` with 1–16 v0.22 analysis envelopes; follow `next_offset`. No new model or dependencies. The host must inspect the actual media and reason about meaning.
 
 [Event relations guide](docs/event-relations.md)
+
+### New in v0.31 — Subject-guided vertical reframing
+
+`clip_edit` action `reframe` previews a selected clip's first source image, then tracks a host-selected normalized subject patch using bounded local template matching. It proposes a 9:16 crop path and returns a compact review sheet. Low texture, ambiguous matches, loss, incomplete sampling or a subject too wide for the crop block tracked export. Use `vertical_fit` instead when necessary.
+
+Export `vertical_track` only after reviewing the crop and supplying the same subject box and preview plan ID. SEA recomputes the plan, verifies its digest and interpolates crop coordinates during encoding. No new model dependency; this is not face identification, active-speaker detection or guaranteed tracking between samples. [Reframe guide](docs/reframe.md).
 
 ### New in v0.30 — Clip boundary review and MP4 export
 

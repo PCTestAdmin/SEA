@@ -163,15 +163,15 @@ def export_root():
     return root
 
 
-def export(p,start,end,filename,expected_revision,confirm=False,speech_reviewed=False,layout='source'):
+def export(p,start,end,filename,expected_revision,confirm=False,speech_reviewed=False,layout='source',subject_box=None,reframe_plan_id=None):
     if confirm is not True:
         raise ValueError('Clip export requires explicit user approval and confirm=true.')
     if not isinstance(expected_revision,str) or not expected_revision:
         raise ValueError('Export requires the reviewed source_revision.')
     if not isinstance(filename,str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}\.mp4',filename):
         raise ValueError('Choose a simple new MP4 filename, not a path.')
-    if layout not in ('source','vertical_fit'):
-        raise ValueError('Choose source or vertical_fit layout.')
+    if layout not in ('source','vertical_fit','vertical_track'):
+        raise ValueError('Choose source, vertical_fit or vertical_track layout.')
     rev,meta=source(p,expected_revision)
     validate_range(start,end,meta['duration_s'])
     if meta['audio'] and speech_reviewed is not True:
@@ -183,11 +183,21 @@ def export(p,start,end,filename,expected_revision,confirm=False,speech_reviewed=
     vf=("scale=w='min(1280,iw)':h='min(1280,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1"
         if layout=='source' else
         'scale=720:1280:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1')
+    if layout=='vertical_track':
+        from .reframe import make_plan,filter_for
+        if subject_box is None or not isinstance(reframe_plan_id,str):
+            raise ValueError('Review a subject reframe preview and supply its plan_id before export.')
+        plan,_,_=make_plan(p,start,end,subject_box,rev)
+        if plan['plan_id']!=reframe_plan_id:
+            raise ValueError('Reframe plan changed; review the new preview.')
+        vf=filter_for(plan)
+    elif subject_box is not None or reframe_plan_id is not None:
+        raise ValueError('Subject and reframe plan are only for vertical_track.')
     with tempfile.TemporaryDirectory(prefix='.sea-clip-',dir=root) as tmp:
         output=Path(tmp)/'clip.mp4'
         # Re-encode rather than stream copy to avoid cutting only at keyframes.
         run('ffmpeg',['-hide_banner','-loglevel','error','-nostdin','-n','-max_alloc','134217728',
-             '-threads','2','-ss',str(start),*input_args(p)[:-1],'-i',str(p),
+             '-threads','2','-ss',str(start),*input_args(p)[:-1],*(['-noautorotate'] if layout=='vertical_track' else []),'-i',str(p),
              '-t',str(end-start),'-map','0:v:0','-map','0:a:0?','-map_metadata','-1','-map_chapters','-1',
              '-filter_threads','1','-vf',vf,'-c:v','libx264','-preset','veryfast','-crf','23',
              '-maxrate','5M','-bufsize','10M','-pix_fmt','yuv420p','-threads','2',
@@ -218,5 +228,5 @@ def export(p,start,end,filename,expected_revision,confirm=False,speech_reviewed=
     return {'source_revision':rev,'output_path':str(dest),'requested_range_s':[start,end],
             'requested_duration_s':round(end-start,6),'actual_duration_s':actual,
             'duration_error_s':round(actual-(end-start),6),'file_bytes':size,'layout':layout,
-            'streams':measured['streams'],'speech_reviewed_by_host':speech_reviewed if meta['audio'] else None,
-            'note':'Re-encoded MP4 with verified stream presence and duration; frame/audio timestamp quantization may remain. Host review is not automatic proof of sentence completeness. Vertical fit pads rather than crops.'}
+            'reframe_plan_id':reframe_plan_id,'streams':measured['streams'],'speech_reviewed_by_host':speech_reviewed if meta['audio'] else None,
+            'note':'Re-encoded MP4 with verified stream presence and duration; frame/audio timestamp quantization may remain. Host review is not automatic proof of sentence completeness. Vertical fit pads; vertical track uses sampled template tracking and may miss intervening motion.'}

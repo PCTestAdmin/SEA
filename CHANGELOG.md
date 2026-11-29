@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.0
+
+- Add subject-guided 9:16 crop preview to clip_edit, with model-free local fixed-template tracking at 2 fps, explicit failure reasons and bounded visual review. No extra tool or model dependency.
+- Add vertical_track export with preview plan ID, source revision and matching subject box; reject incomplete or changed plans; interpolate crop coordinates. Use vertical_fit for uncertain or unsuitable tracking.
+- Add synthetic movement/loss/ambiguity tests, real MP4 tracked export test and MCP preview coverage. Real-world tracking and CI remain to be verified.
+
 ## 0.30.0
 
 - Add clip_edit preview with supplied complete sentence candidates, measured low-level audio padding bounded by neighboring spans and a compact opening-frame sheet. Missing or unverified speech remains explicit; no claim of semantic completeness or viral probability.
