@@ -404,6 +404,21 @@ def video_highlights(session_id: str, action: str = 'rank', sentences: list[dict
     result.update(session_id=session_id,source_revision=s.revision)
     return [TextContent(type='text',text=encode(result))]
 
+@register_tool(mcp,PROFILE,structured_output=False)
+def clip_edit(path: str, start_s: float, end_s: float, action: str = 'preview', sentences: list[dict] | None = None, expected_revision: str | None = None, filename: str | None = None, confirm: bool = False, speech_reviewed: bool = False, layout: str = 'source') -> list[TextContent | ImageContent]:
+    """Preview clip with optional complete timestamped sentences, measured low-level padding and small opening image. Export reviewed start/end to a new MP4 in SEA_EXPORT_DIR only with user approval, source revision, filename, confirm=true and actual audio review when audio exists. Layout source or vertical_fit (pad, no crop)."""
+    from .clip_edit import preview,export
+    from .compact_video import encode
+    p=resolve_media(path)
+    if action=='preview':
+        report,data=preview(p,start_s,end_s,sentences,expected_revision)
+        return visual_content(report,data)
+    if action=='export':
+        if sentences is not None:
+            raise ValueError('Export the reviewed preview times; do not supply sentence spans again.')
+        return [TextContent(type='text',text=encode(export(p,start_s,end_s,filename,expected_revision,confirm,speech_reviewed,layout)))]
+    raise ValueError('Choose preview or export.')
+
 @register_tool(mcp,PROFILE)
 def summarize_video_scenes(evidence_pages: list[dict], offset: int = 0, limit: int = 20) -> dict:
     """Build a compact candidate-scene timeline from 1–16 analyzed video pages, with representative sample times, independent audio coverage and explicit unknown spans. No semantic inference."""
@@ -420,7 +435,7 @@ def understand_video() -> str:
     """Investigate a full video using the host's own reasoning."""
     if PROFILE=='video':
         return ('Use video_session open/scan/status/query/close for multi-step investigation; compact_video_overview for one-off scans. Follow scan and query cursors. '
-                'For short clips use video_highlights rank/transcribe, then verify sentence boundaries and visual hook. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
+                'For short clips use video_highlights rank/transcribe, then use clip_edit preview to verify candidate boundaries and visual hook. Export only on explicit user approval after audio review. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
                 'Use analyze_target for needed detail. Report unknowns and uninspected intervals. '
                 'Measurements are not semantic labels. Use only authorized local media.')
     return render('understand-full-video')

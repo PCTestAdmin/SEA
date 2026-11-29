@@ -30,7 +30,7 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
                 async with ClientSession(reader,writer) as session:
                     await session.initialize()
                     tools=await session.list_tools()
-                    self.assertEqual({t.name for t in tools.tools},{'inspect_media','sense_media','view_frame','sense_audio','audio_spectrogram','compare_recordings','sense_video','investigate_media','inspect_spatial','inspect_region','sense_signals','investigate_recording','remember_audio','remember_signals','list_perception_memory','recall_perception','compare_perception','forget_perception','read_image_text','compare_images','view_image_difference','find_image_template','guided_workflows','vision_status','detect_objects','view_detections','open_vision_status','find_objects_by_text','view_text_matches','track_objects','view_object_tracks','capture_evidence','list_evidence','recall_evidence','verify_evidence','delete_evidence','measure_micro_motion','view_motion_waveform','autorift_status','measure_displacement','view_displacement_field','video_understanding_status','plan_video_analysis','analyze_video_page','view_video_segment','scan_video_timeline','read_video_frames','view_video_frame_region','compare_video_frames','listen_video_segment','build_video_index','read_video_index','locate_video_frame','remember_video_observation','search_video_observations','delete_video_index','build_visual_index','search_visual_index','search_video_template','delete_visual_index','analyze_target','inspect_analysis_view','audit_video_coverage','relate_video_events','summarize_video_scenes','compact_video_overview','video_session','view_adaptive_frames','video_highlights'})
+                    self.assertEqual({t.name for t in tools.tools},{'inspect_media','sense_media','view_frame','sense_audio','audio_spectrogram','compare_recordings','sense_video','investigate_media','inspect_spatial','inspect_region','sense_signals','investigate_recording','remember_audio','remember_signals','list_perception_memory','recall_perception','compare_perception','forget_perception','read_image_text','compare_images','view_image_difference','find_image_template','guided_workflows','vision_status','detect_objects','view_detections','open_vision_status','find_objects_by_text','view_text_matches','track_objects','view_object_tracks','capture_evidence','list_evidence','recall_evidence','verify_evidence','delete_evidence','measure_micro_motion','view_motion_waveform','autorift_status','measure_displacement','view_displacement_field','video_understanding_status','plan_video_analysis','analyze_video_page','view_video_segment','scan_video_timeline','read_video_frames','view_video_frame_region','compare_video_frames','listen_video_segment','build_video_index','read_video_index','locate_video_frame','remember_video_observation','search_video_observations','delete_video_index','build_visual_index','search_visual_index','search_video_template','delete_visual_index','analyze_target','inspect_analysis_view','audit_video_coverage','relate_video_events','summarize_video_scenes','compact_video_overview','video_session','view_adaptive_frames','video_highlights','clip_edit'})
                     prompts=await session.list_prompts()
                     self.assertIn('understand_video',{p.name for p in prompts.prompts})
                     prompt=await session.get_prompt('understand_video')
@@ -218,6 +218,12 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
                     data=json.loads(result.content[0].text)
                     self.assertTrue(data['candidates'])
                     self.assertEqual(data['candidates'][0]['boundary_status'],'speech_unverified')
+                    result=await session.call_tool('clip_edit',{'path':str(audiovisual),'start_s':2.,'end_s':4.})
+                    self.assertFalse(result.isError)
+                    self.assertEqual(len(result.content),2)
+                    data=json.loads(result.content[0].text)
+                    self.assertEqual(data['boundary_status'],'speech_unverified')
+                    self.assertEqual(result.content[1].type,'image')
                     result=await session.call_tool('video_session',{'action':'close','session_id':sid})
                     self.assertFalse(result.isError)
                     result=await session.call_tool('build_video_index',{'path':str(audiovisual),'confirm':True})
@@ -264,7 +270,7 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
                             self.assertEqual({t.name for t in tools},
                                 {'inspect_media','compact_video_overview','view_frame','view_video_segment',
                                  'read_video_frames','view_video_frame_region','listen_video_segment',
-                                 'sense_audio','analyze_target','video_session','view_adaptive_frames','video_highlights'})
+                                 'sense_audio','analyze_target','video_session','view_adaptive_frames','video_highlights','clip_edit'})
                             self.assertEqual({p.name for p in (await session.list_prompts()).prompts},{'understand_video'})
                             rejected=await session.call_tool('delete_video_index',{'source_revision':'unused'})
                             self.assertTrue(rejected.isError)

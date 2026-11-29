@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.30.0
+
+- Add clip_edit preview with supplied complete sentence candidates, measured low-level audio padding bounded by neighboring spans and a compact opening-frame sheet. Missing or unverified speech remains explicit; no claim of semantic completeness or viral probability.
+- Add opt-in H.264/AAC MP4 export to configured SEA_EXPORT_DIR with explicit confirmation, reviewed audio boundaries, source revision checks, exclusive output creation, stream/duration checks, 90-second and 100 MiB caps, source aspect or padded 9:16 layout. Requires FFmpeg libx264/AAC support; no new Python dependencies.
+- Update lean/full MCP, skill and highlight workflow, add real AVI export, preview, guard and MCP tests. Actual model performance and cross-platform CI need verification.
+
 ## 0.29.0
 
 - Add session-based highlight ranking using measured visual change, scene cuts and active audio. Return bounded, diverse clip proposals with start/end seconds, visual review hints and coverage issues, not virality predictions.
