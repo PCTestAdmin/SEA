@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.0
+
+- Redesign the project landing page around real agent workflows, an original SEA visual identity, concise quick start, reproducible examples, honest resource metrics and a dedicated tool catalog.
+- Add clip-relative SRT caption preview and opt-in export using complete supplied timestamped sentence spans (optional local ASR or host-reviewed evidence). Reject cut-through spans, flag readability issues, preserve multilingual text and never invent word timings. Keep existing file and authorization protections.
+- Add caption unit and MCP tests; no new dependency or additional registered tool. Actual ASR accuracy, real-video highlight quality and new CI remain to be verified.
+
 ## 0.31.0
 
 - Add subject-guided 9:16 crop preview to clip_edit, with model-free local fixed-template tracking at 2 fps, explicit failure reasons and bounded visual review. No extra tool or model dependency.

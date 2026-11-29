@@ -406,13 +406,16 @@ def video_highlights(session_id: str, action: str = 'rank', sentences: list[dict
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def clip_edit(path: str, start_s: float, end_s: float, action: str = 'preview', sentences: list[dict] | None = None, expected_revision: str | None = None, filename: str | None = None, confirm: bool = False, speech_reviewed: bool = False, layout: str = 'source', subject_box: list[float] | None = None, reframe_plan_id: str | None = None) -> list[TextContent | ImageContent]:
-    """Preview clip with optional complete timestamped sentences, measured low-level padding and small opening image. Export reviewed start/end to a new MP4 in SEA_EXPORT_DIR only with user approval, source revision, filename, confirm=true and actual audio review when audio exists. Action reframe previews a normalized subject_box and sampled tracking; vertical_track export requires reviewed reframe_plan_id and same box. Use vertical_fit if tracking fails."""
+    """Preview clip with optional complete timestamped sentences, measured low-level padding and small opening image. Export reviewed start/end to a new MP4 in SEA_EXPORT_DIR only with user approval, source revision, filename, confirm=true and actual audio review when audio exists. Action reframe previews a subject_box; vertical_track requires matching reviewed plan ID. Use vertical_fit on failure. Action captions creates clip-relative SRT from complete timestamped sentences; filename omitted previews, otherwise requires confirmation, reviewed speech and source revision."""
     from .clip_edit import preview,export
     from .compact_video import encode
     p=resolve_media(path)
     if action=='preview':
         report,data=preview(p,start_s,end_s,sentences,expected_revision)
         return visual_content(report,data)
+    if action=='captions':
+        from .captions import captions
+        return [TextContent(type='text',text=encode(captions(p,start_s,end_s,sentences,expected_revision,filename,confirm,speech_reviewed)))]
     if action=='reframe':
         from .reframe import make_plan
         _,report,data=make_plan(p,start_s,end_s,subject_box,expected_revision)
@@ -421,7 +424,7 @@ def clip_edit(path: str, start_s: float, end_s: float, action: str = 'preview', 
         if sentences is not None:
             raise ValueError('Export the reviewed preview times; do not supply sentence spans again.')
         return [TextContent(type='text',text=encode(export(p,start_s,end_s,filename,expected_revision,confirm,speech_reviewed,layout,subject_box,reframe_plan_id)))]
-    raise ValueError('Choose preview, reframe or export.')
+    raise ValueError('Choose preview, reframe, captions or export.')
 
 @register_tool(mcp,PROFILE)
 def summarize_video_scenes(evidence_pages: list[dict], offset: int = 0, limit: int = 20) -> dict:

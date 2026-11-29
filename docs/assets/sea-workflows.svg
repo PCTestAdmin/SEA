@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="274" viewBox="0 0 1200 274" role="img" aria-label="Three schematic SEA workflows: highlight selection, event correlation and visual review">
+<rect width="1200" height="274" rx="16" fill="#0b202e"/>
+<g font-family="system-ui,sans-serif" fill="#e3f2f4">
+<g transform="translate(20 19)"><rect width="374" height="236" rx="12" fill="#112d3b" stroke="#315568"/><text x="20" y="31" font-size="12" letter-spacing="2" fill="#6bdac9">01 / CLIP</text><text x="20" y="63" font-size="22" font-weight="700">Find the moment</text>
+<g fill="#213f50"><rect x="20" y="81" width="334" height="66" rx="7"/><rect x="20" y="157" width="334" height="18" rx="4"/></g>
+<rect x="119" y="81" width="132" height="94" fill="#26b8ad" fill-opacity=".16" stroke="#58d8c8" stroke-width="2"/>
+<path d="M26 120h13l6 -18 7 34 8 -23 12 7h21l8 -25 9 42 10 -17 12 -25 9 42 8 -30 10 12 10 -26 9 42 9 -25 12 4 12 -20 12 36 10 -20 11 0 12 13 13 -25 12 12h42" fill="none" stroke="#91d7df" stroke-width="2"/>
+<text x="20" y="207" font-size="14" fill="#9fc5d1">Hook · complete thought · payoff</text></g>
+<g transform="translate(413 19)"><rect width="374" height="236" rx="12" fill="#112d3b" stroke="#315568"/><text x="20" y="31" font-size="12" letter-spacing="2" fill="#6bdac9">02 / SIGNAL</text><text x="20" y="63" font-size="22" font-weight="700">Connect the evidence</text>
+<path d="M20 119H354M20 172H354" stroke="#426579"/><path d="M20 119H115V88H246V119H354" fill="none" stroke="#85cfff" stroke-width="3"/>
+<path d="M20 172H115l7 -22 8 39 8 -34 8 27 8 -32 8 32 8 -28 8 31 8 -35 8 31 8 -24 8 17H354" fill="none" stroke="#64e0c2" stroke-width="2"/>
+<path d="M115 83V187M246 83V187" stroke="#a2cad4" stroke-dasharray="4 4"/>
+<text x="20" y="207" font-size="14" fill="#9fc5d1">Image changes + audio timeline</text></g>
+<g transform="translate(806 19)"><rect width="374" height="236" rx="12" fill="#112d3b" stroke="#315568"/><text x="20" y="31" font-size="12" letter-spacing="2" fill="#6bdac9">03 / VISION</text><text x="20" y="63" font-size="22" font-weight="700">Inspect the details</text>
+<g fill="#1b4554" stroke="#4c8391"><rect x="20" y="85" width="103" height="78" rx="5"/><rect x="135" y="85" width="103" height="78" rx="5"/><rect x="250" y="85" width="104" height="78" rx="5"/></g>
+<g fill="#69c0b1"><circle cx="51" cy="120" r="11"/><circle cx="187" cy="120" r="11"/><circle cx="321" cy="120" r="11"/></g>
+<g fill="none" stroke="#a4f3d8" stroke-width="2"><rect x="34" y="102" width="34" height="38"/><rect x="170" y="102" width="34" height="38"/><rect x="304" y="102" width="34" height="38"/></g>
+<text x="20" y="207" font-size="14" fill="#9fc5d1">Sample · compare · track · verify</text></g>
+</g></svg>

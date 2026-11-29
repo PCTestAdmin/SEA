@@ -1,7 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-labelledby="title desc">
-<title id="title">SEA — Sensory Extension for Agents</title><desc id="desc">A cyan signal travels through a perception lens on a dark ocean-blue background.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071321"/><stop offset="1" stop-color="#102a3a"/></linearGradient><linearGradient id="wave"><stop stop-color="#347b97"/><stop offset=".5" stop-color="#67e8f9"/><stop offset="1" stop-color="#39bdb0"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#75c7de" opacity=".07"/></pattern></defs>
-<rect width="1120" height="340" rx="20" fill="url(#bg)"/><rect width="1120" height="340" rx="20" fill="url(#grid)"/>
-<g transform="translate(816 170)" fill="none"><circle r="116" stroke="#234c5e"/><circle r="92" stroke="#386c80" stroke-dasharray="2 8"/><circle r="68" stroke="#52b6cb" opacity=".55"/><circle r="42" fill="#183e4e" stroke="#67e8f9" stroke-width="2"/><path d="M-185 0h40l12-13 15 26 17-42 20 54 18-25h19l18-36 19 68 20-55 19 23h30l16-20 15 38 18-18h64" stroke="url(#wave)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle r="6" fill="#b9fbff"/></g>
-<g font-family="Arial,Helvetica,sans-serif"><text x="60" y="66" fill="#67e8f9" font-size="13" font-weight="700" letter-spacing="4">OPEN SOURCE / PERCEPTION MCP</text><text x="54" y="174" fill="#f5fbff" font-size="108" font-weight="800" letter-spacing="8">SEA</text><text x="60" y="214" fill="#d0e5ed" font-size="25" font-weight="600">Sensory Extension for Agents</text><text x="60" y="259" fill="#87aabb" font-size="19">AI can think. SEA lets it perceive.</text><text x="60" y="306" fill="#67e8f9" font-size="12" letter-spacing="2">AUDIO  /  VIDEO  /  SIGNALS</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="366" viewBox="0 0 1200 366" role="img" aria-labelledby="title desc">
+<title id="title">SEA — Give your agent senses</title><desc id="desc">Dark ocean-blue banner with a perception radar, waveform, video frames and cyan signal paths.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071522"/><stop offset="1" stop-color="#103b49"/></linearGradient>
+<linearGradient id="sea" x2="1" y2="1"><stop stop-color="#b7f8ef"/><stop offset="1" stop-color="#21a5d0"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#5897a7" stroke-opacity=".14"/></pattern>
+</defs>
+<rect width="1200" height="366" rx="22" fill="url(#bg)"/><rect width="1200" height="366" rx="22" fill="url(#grid)"/>
+<g font-family="system-ui, sans-serif">
+<text x="56" y="50" fill="#68dbc8" font-size="13" font-weight="600" letter-spacing="4">OPEN-SOURCE PERCEPTION LAYER</text>
+<text x="49" y="181" fill="url(#sea)" font-size="136" font-weight="800" letter-spacing="-8">SEA</text>
+<text x="56" y="221" font-size="22" fill="#d8e9ef" letter-spacing=".7">Sensory Extension for Agents</text>
+<text x="56" y="277" font-size="31" font-weight="700" fill="#ffffff">Give your agent senses.</text>
+<text x="57" y="310" font-size="15" fill="#91b6c2">VIDEO  /  AUDIO  /  IMAGE  /  SIGNALS</text>
+</g>
+<g transform="translate(835 182)" fill="none" stroke="#40899d" stroke-width="1.2">
+<circle r="139"/><circle r="107"/><circle r="72"/><circle r="36"/><path d="M-139 0H139M0 -139V139M-98 -98L98 98M98 -98L-98 98"/>
+<path d="M0 0L107 -88A139 139 0 0 1 136 29Z" fill="#22c9b2" opacity=".17" stroke="#49e0ce"/>
+<path d="M-93 67L-34 -17L17 35L93 -61" stroke="#73f2d8" stroke-width="2.6"/>
+<circle r="7" fill="#b5fff0" stroke="none"/><circle cx="-93" cy="67" r="4" fill="#73f2d8"/><circle cx="93" cy="-61" r="5" fill="#73f2d8"/>
+</g>
+<g font-family="system-ui, sans-serif" font-size="10" fill="#98bcca" letter-spacing="1">
+<text x="728" y="30">PERCEPTION / LOCAL</text><text x="740" y="344">EVIDENCE / ON DEMAND</text>
+<text x="1004" y="96">FRAME</text><text x="1004" y="221">AUDIO</text>
+</g>
+<g fill="#0a1e2b" stroke="#397a8c"><rect x="1004" y="106" width="142" height="84" rx="7"/><rect x="1004" y="231" width="142" height="65" rx="7"/></g>
+<path d="M1014 180L1044 150L1063 168L1090 135L1136 180" fill="#28616b" stroke="#65d4c0" stroke-width="1.5"/><circle cx="1108" cy="129" r="7" fill="#8ae7d2"/>
+<path d="M1014 264h8l5 -12 6 25 6 -36 7 43 6 -20 9 0 7 -14 7 29 8 -37 7 34 8 -12h31" fill="none" stroke="#6ae2d0" stroke-width="2"/>
+<path d="M974 149H1004M974 264H1004" stroke="#6ae2d0" stroke-dasharray="3 5"/>
 </svg>
