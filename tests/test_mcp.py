@@ -24,13 +24,13 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
             evidence_dir.mkdir()
             index_dir=Path(tmp)/'index'
             index_dir.mkdir()
-            env=dict(os.environ,SEA_MCP_PROFILE='full',SEA_MEDIA_ROOTS=tmp,SEA_MEMORY_DIR=str(memory_dir),SEA_VISION_WEIGHTS='',SEA_OPEN_VISION_DIR='',SEA_EVIDENCE_DIR=str(evidence_dir),SEA_INDEX_DIR=str(index_dir))
+            env=dict(os.environ,SEA_MCP_PROFILE='full',SEA_MEDIA_ROOTS=tmp,SEA_MEMORY_DIR=str(memory_dir),SEA_VISION_WEIGHTS='',SEA_OPEN_VISION_DIR='',SEA_SPEECH_MODEL_DIR='',SEA_EVIDENCE_DIR=str(evidence_dir),SEA_INDEX_DIR=str(index_dir))
             params=StdioServerParameters(command=sys.executable,args=['-m','sea.server'],env=env)
             async with stdio_client(params) as (reader,writer):
                 async with ClientSession(reader,writer) as session:
                     await session.initialize()
                     tools=await session.list_tools()
-                    self.assertEqual({t.name for t in tools.tools},{'inspect_media','sense_media','view_frame','sense_audio','audio_spectrogram','compare_recordings','sense_video','investigate_media','inspect_spatial','inspect_region','sense_signals','investigate_recording','remember_audio','remember_signals','list_perception_memory','recall_perception','compare_perception','forget_perception','read_image_text','compare_images','view_image_difference','find_image_template','guided_workflows','vision_status','detect_objects','view_detections','open_vision_status','find_objects_by_text','view_text_matches','track_objects','view_object_tracks','capture_evidence','list_evidence','recall_evidence','verify_evidence','delete_evidence','measure_micro_motion','view_motion_waveform','autorift_status','measure_displacement','view_displacement_field','video_understanding_status','plan_video_analysis','analyze_video_page','view_video_segment','scan_video_timeline','read_video_frames','view_video_frame_region','compare_video_frames','listen_video_segment','build_video_index','read_video_index','locate_video_frame','remember_video_observation','search_video_observations','delete_video_index','build_visual_index','search_visual_index','search_video_template','delete_visual_index','analyze_target','inspect_analysis_view','audit_video_coverage','relate_video_events','summarize_video_scenes','compact_video_overview','video_session','view_adaptive_frames','video_highlights','clip_edit','screen_debug'})
+                    self.assertEqual({t.name for t in tools.tools},{'inspect_media','sense_media','view_frame','sense_audio','audio_spectrogram','compare_recordings','sense_video','investigate_media','inspect_spatial','inspect_region','sense_signals','investigate_recording','remember_audio','remember_signals','list_perception_memory','recall_perception','compare_perception','forget_perception','read_image_text','compare_images','view_image_difference','find_image_template','guided_workflows','vision_status','detect_objects','view_detections','open_vision_status','find_objects_by_text','view_text_matches','track_objects','view_object_tracks','capture_evidence','list_evidence','recall_evidence','verify_evidence','delete_evidence','measure_micro_motion','view_motion_waveform','autorift_status','measure_displacement','view_displacement_field','video_understanding_status','plan_video_analysis','analyze_video_page','view_video_segment','scan_video_timeline','read_video_frames','view_video_frame_region','compare_video_frames','listen_video_segment','build_video_index','read_video_index','locate_video_frame','remember_video_observation','search_video_observations','delete_video_index','build_visual_index','search_visual_index','search_video_template','delete_visual_index','analyze_target','inspect_analysis_view','audit_video_coverage','relate_video_events','summarize_video_scenes','compact_video_overview','video_session','view_adaptive_frames','video_highlights','clip_edit','screen_debug','media_search'})
                     prompts=await session.list_prompts()
                     self.assertIn('understand_video',{p.name for p in prompts.prompts})
                     prompt=await session.get_prompt('understand_video')
@@ -239,6 +239,12 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual([e['time_s'] for e in data['events']],[2.,4.])
                     self.assertIsNone(data['next_cursor'])
                     self.assertIsNone(result.structuredContent)
+                    result=await session.call_tool('media_search',{'path':str(audiovisual),'query':'hello','mode':'speech'})
+                    self.assertFalse(result.isError)
+                    data=json.loads(result.content[0].text)
+                    self.assertEqual(data['status'],'unavailable_or_failed')
+                    self.assertEqual(data['matches'],[])
+                    self.assertIsNone(data['next_cursor'])
                     result=await session.call_tool('video_session',{'action':'close','session_id':sid})
                     self.assertFalse(result.isError)
                     result=await session.call_tool('build_video_index',{'path':str(audiovisual),'confirm':True})
@@ -285,7 +291,7 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
                             self.assertEqual({t.name for t in tools},
                                 {'inspect_media','compact_video_overview','view_frame','view_video_segment',
                                  'read_video_frames','view_video_frame_region','listen_video_segment',
-                                 'sense_audio','analyze_target','video_session','view_adaptive_frames','video_highlights','clip_edit','screen_debug'})
+                                 'sense_audio','analyze_target','video_session','view_adaptive_frames','video_highlights','clip_edit','screen_debug','media_search'})
                             self.assertEqual({p.name for p in (await session.list_prompts()).prompts},{'understand_video'})
                             rejected=await session.call_tool('delete_video_index',{'source_revision':'unused'})
                             self.assertTrue(rejected.isError)

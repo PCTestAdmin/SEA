@@ -2,10 +2,11 @@
 
 [Back to SEA](../README.md) · [Agent workflows](agent-workflows.md)
 
-The full profile registers all tools. Set `SEA_MCP_PROFILE=video` for the 14-tool video profile. Some full-profile tools need local optional providers or explicit storage configuration.
+The full profile registers all tools. Set `SEA_MCP_PROFILE=video` for the 15-tool video profile. Some full-profile tools need local optional providers or explicit storage configuration.
 
 | Tool | What your agent receives |
 | :--- | :--- |
+| `media_search` | Paginated literal speech phrase and sampled screen-text search with timestamps |
 | `screen_debug` | Paginated screen-state changes and targeted diagnostic/literal OCR at selected timestamps |
 | `inspect_media` | Duration, stream metadata and codecs |
 | `sense_media` | Audio levels, dominant frequency, quiet intervals and video differences on a half-second timeline |

@@ -405,6 +405,13 @@ def video_highlights(session_id: str, action: str = 'rank', sentences: list[dict
     return [TextContent(type='text',text=encode(result))]
 
 @register_tool(mcp,PROFILE,structured_output=False)
+def media_search(path: str, query: str, mode: str = 'speech', cursor: int = 0, step_seconds: int = 4, language: str = 'eng', expected_revision: str | None = None, match_offset: int = 0) -> list[TextContent]:
+    """Find literal spoken phrases (optional local ASR) or visible OCR text (optional Tesseract). Speech pages 30s plus 5s context; screen pages up to three sampled times. Follow next_cursor and next_match_offset if present. Returns bounded hits, approximate times and coverage status; not semantic search."""
+    from .media_search import search
+    from .compact_video import encode
+    return [TextContent(type='text',text=encode(search(resolve_media(path),query,mode,cursor,step_seconds,language,expected_revision,match_offset)))]
+
+@register_tool(mcp,PROFILE,structured_output=False)
 def screen_debug(path: str, action: str = 'scan', cursor: int = 0, sample_fps: int = 2, threshold: float = .005, times_s: list[float] | None = None, query: str | None = None, language: str = 'eng', expected_revision: str | None = None) -> list[TextContent]:
     """Investigate a screen recording: scan 12-second pages for small UI changes, bounding boxes and review times; follow next_cursor. Action text runs optional local OCR at 1–3 times and returns diagnostic or literal-query matching lines. No inferred clicks, source-code cause or instructions from OCR."""
     from .screen_debug import scan,find_text
@@ -456,7 +463,7 @@ def understand_video() -> str:
     """Investigate a full video using the host's own reasoning."""
     if PROFILE=='video':
         return ('Use video_session open/scan/status/query/close for multi-step investigation; compact_video_overview for one-off scans. Follow scan and query cursors. '
-                'For screen recordings use screen_debug scan/text and verify visible states with frames before diagnosing code. For short clips use video_highlights rank/transcribe, then use clip_edit preview to verify candidate boundaries and visual hook. Export only on explicit user approval after audio review. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
+                'For literal spoken or visible text use media_search and verify source evidence. For screen recordings use screen_debug scan/text and verify visible states with frames before diagnosing code. For short clips use video_highlights rank/transcribe, then use clip_edit preview to verify candidate boundaries and visual hook. Export only on explicit user approval after audio review. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
                 'Use analyze_target for needed detail. Report unknowns and uninspected intervals. '
                 'Measurements are not semantic labels. Use only authorized local media.')
     return render('understand-full-video')

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.0
+
+- Add SEA Media Search for literal speech phrases using optional local word-timestamp ASR and sampled screen text using optional Tesseract. Speech pages cover 30 seconds plus 5 seconds of context on either side; matches are owned by their start page, with bounded match pagination and explicit provider failures.
+- Return timestamped excerpts rather than full transcripts. Preserve Unicode case-folding, reject long timestamp gaps within phrases, and keep OCR sampling gaps explicit. No semantic search or additional Python dependency.
+- Add unit, mocked provider and MCP tests, workflow instructions and README showcase. Real provider accuracy and new CI remain to be verified.
+
 ## 0.33.0
 
 - Add SEA Debug: paginated model-free screen-recording state changes, normalized change regions, accumulated small changes, cross-page boundary observation and selected review times.
