@@ -4,7 +4,7 @@ import os
 VIDEO_TOOLS=frozenset({
     'inspect_media','compact_video_overview','view_frame','view_video_segment',
     'read_video_frames','view_video_frame_region','listen_video_segment',
-    'sense_audio','analyze_target','video_session','view_adaptive_frames','video_highlights','clip_edit','screen_debug','media_search'
+    'sense_audio','analyze_target','video_session','view_adaptive_frames','video_highlights','clip_edit','screen_debug','media_search','media_diff'
 })
 PROFILES=('full','video')
 

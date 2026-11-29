@@ -405,6 +405,16 @@ def video_highlights(session_id: str, action: str = 'rank', sentences: list[dict
     return [TextContent(type='text',text=encode(result))]
 
 @register_tool(mcp,PROFILE,structured_output=False)
+def media_diff(path_a: str, path_b: str, cursor: int = 0, start_a: float = 0, start_b: float = 0, sample_fps: int = 2, visual_threshold: float = .005, audio_threshold: float = .015, expected_a: str | None = None, expected_b: str | None = None, sample_index: int | None = None) -> list[TextContent | ImageContent]:
+    """Compare aligned 12-second media pages. Return changed visual tick ranges, peak region, audio RMS difference bins, missing coverage and unpaired tails. Supply sample_index for A/B/difference image. Follow next_cursor with fixed offsets and revisions; no automatic alignment or semantic regression claim."""
+    from .media_diff import compare
+    from .compact_video import encode
+    report,data=compare(resolve_media(path_a),resolve_media(path_b),cursor,start_a,start_b,sample_fps,visual_threshold,audio_threshold,expected_a,expected_b,sample_index)
+    if data is not None:
+        return visual_content(report,data)
+    return [TextContent(type='text',text=encode(report))]
+
+@register_tool(mcp,PROFILE,structured_output=False)
 def media_search(path: str, query: str, mode: str = 'speech', cursor: int = 0, step_seconds: int = 4, language: str = 'eng', expected_revision: str | None = None, match_offset: int = 0) -> list[TextContent]:
     """Find literal spoken phrases (optional local ASR) or visible OCR text (optional Tesseract). Speech pages 30s plus 5s context; screen pages up to three sampled times. Follow next_cursor and next_match_offset if present. Returns bounded hits, approximate times and coverage status; not semantic search."""
     from .media_search import search
@@ -463,7 +473,7 @@ def understand_video() -> str:
     """Investigate a full video using the host's own reasoning."""
     if PROFILE=='video':
         return ('Use video_session open/scan/status/query/close for multi-step investigation; compact_video_overview for one-off scans. Follow scan and query cursors. '
-                'For literal spoken or visible text use media_search and verify source evidence. For screen recordings use screen_debug scan/text and verify visible states with frames before diagnosing code. For short clips use video_highlights rank/transcribe, then use clip_edit preview to verify candidate boundaries and visual hook. Export only on explicit user approval after audio review. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
+                'For aligned media regression review use media_diff and inspect differences. For literal spoken or visible text use media_search and verify source evidence. For screen recordings use screen_debug scan/text and verify visible states with frames before diagnosing code. For short clips use video_highlights rank/transcribe, then use clip_edit preview to verify candidate boundaries and visual hook. Export only on explicit user approval after audio review. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
                 'Use analyze_target for needed detail. Report unknowns and uninspected intervals. '
                 'Measurements are not semantic labels. Use only authorized local media.')
     return render('understand-full-video')

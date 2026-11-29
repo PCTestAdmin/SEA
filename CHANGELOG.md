@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.35.0
+
+- Add SEA Diff: aligned 12-second comparisons of authorized audio/video recordings, explicit independent start offsets, compact changed visual tick ranges, peak changed region, half-second audio RMS difference ranges, unknown coverage and unmatched tails.
+- Request an A/B/difference contact sheet for a chosen paired sample. Check both source revisions; distinguish unavailable or missing streams from equality. Audio-only inputs are supported; no automatic alignment, semantic equivalence or regression diagnosis.
+- Add synthetic, real AVI and MCP tests, workflow and README documentation. No new Python dependencies; CI and real application regression benchmarks remain to be verified.
+
 ## 0.34.0
 
 - Add SEA Media Search for literal speech phrases using optional local word-timestamp ASR and sampled screen text using optional Tesseract. Speech pages cover 30 seconds plus 5 seconds of context on either side; matches are owned by their start page, with bounded match pagination and explicit provider failures.

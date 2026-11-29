@@ -10,7 +10,7 @@
 
 [![Stars](https://img.shields.io/github/stars/PCTestAdmin/SEA?style=flat-square&logo=github)](https://github.com/PCTestAdmin/SEA/stargazers)
 [![CI](https://github.com/PCTestAdmin/SEA/actions/workflows/test.yml/badge.svg)](https://github.com/PCTestAdmin/SEA/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.34.0-0e9fbd?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.35.0-0e9fbd?style=flat-square)](pyproject.toml)
 [![MIT](https://img.shields.io/badge/license-MIT-2bbfa8?style=flat-square)](LICENSE)
 [![MCP](https://img.shields.io/badge/protocol-MCP-64748b?style=flat-square)](https://modelcontextprotocol.io/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
@@ -172,6 +172,18 @@ Return the matching timestamps and verify the relevant evidence.
 
 [Media search guide](docs/media-search.md) · [Tests](tests/test_media_search.py)
 
+### SEA Diff · Compare before and after
+
+```text
+Compare these two recordings of my app before and after the fix.
+Tell me when the visible behavior differs, show the changed regions
+and identify audio differences or unmatched time ranges.
+```
+
+`media_diff` compares aligned video/audio pages with explicit time offsets, compact changed ranges, peak regions and unknown coverage. Request an A/B/difference image only for a relevant sample. No new model dependency; the agent decides whether the difference is an actual regression.
+
+[Media diff guide](docs/media-diff.md) · [Tests](tests/test_media_diff.py)
+
 ### Reproduce the evidence
 
 <img src="docs/assets/sea-demo.svg" width="100%" alt="Synthetic six-second fixture: black, white with a 440 Hz tone, and black again.">
@@ -203,7 +215,7 @@ flowchart LR
 
 | Mechanism | What it reduces |
 | :--- | :--- |
-| Lean video profile | 15 core tools instead of the full catalog; CI checks schema JSON size below 30% of full |
+| Lean video profile | 16 core tools instead of the full catalog; CI checks schema JSON size below 30% of full |
 | Compact scan | 2–16 KB JSON output budget; default 6 KB |
 | Adaptive frames | Controlled AVI/MP4 tests require under 25% of full contact-sheet pixels |
 | Session & cache | Reuse local compact evidence instead of repeatedly decoding or echoing measurement pages |
@@ -214,6 +226,7 @@ These are engineering constraints and controlled-test comparisons, not measured 
 
 | Area | What you can ask the agent to do |
 | :--- | :--- |
+| Media diff | Aligned before/after video and audio measurements, visual overlays, missing coverage |
 | Media search | Literal spoken phrases and visible text, timestamped hits and explicit coverage |
 | Screen recordings | Small UI changes, timestamped regions, selected diagnostic OCR and source-frame verification |
 | Video | Navigate time, candidate cuts, decoded frame ordinals, sampled motion, audio excerpts and coverage gaps |
@@ -291,6 +304,7 @@ Yes, within file and duration limits. It uses bounded pages and continuation cur
 | [Video perception](docs/video-perception.md) | [Temporal index](docs/temporal-index.md) · [Visual search](docs/visual-search.md) |
 | [Low-token workflow](docs/low-token-video.md) | [Adaptive review](docs/adaptive-review.md) · [Agent workflows](docs/agent-workflows.md) |
 | [Audio & investigation](docs/acoustics.md) | [Investigation](docs/investigation.md) · [Survey](docs/survey.md) |
+| [SEA Diff](docs/media-diff.md) | [Screen debugging](docs/screen-debug.md) |
 | [SEA Media Search](docs/media-search.md) | [Visual search](docs/visual-search.md) |
 | [SEA Debug](docs/screen-debug.md) | [Images](docs/images.md) · [Investigation](docs/investigation.md) |
 | [Images & spatial](docs/images.md) | [Spatial analysis](docs/spatial.md) · [Tracking](docs/tracking.md) |
