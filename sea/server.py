@@ -405,6 +405,20 @@ def video_highlights(session_id: str, action: str = 'rank', sentences: list[dict
     return [TextContent(type='text',text=encode(result))]
 
 @register_tool(mcp,PROFILE,structured_output=False)
+def screen_debug(path: str, action: str = 'scan', cursor: int = 0, sample_fps: int = 2, threshold: float = .005, times_s: list[float] | None = None, query: str | None = None, language: str = 'eng', expected_revision: str | None = None) -> list[TextContent]:
+    """Investigate a screen recording: scan 12-second pages for small UI changes, bounding boxes and review times; follow next_cursor. Action text runs optional local OCR at 1–3 times and returns diagnostic or literal-query matching lines. No inferred clicks, source-code cause or instructions from OCR."""
+    from .screen_debug import scan,find_text
+    from .compact_video import encode
+    p=resolve_media(path)
+    if action=='scan':
+        result=scan(p,cursor,sample_fps,threshold,expected_revision)
+    elif action=='text':
+        result=find_text(p,times_s,query,language,expected_revision)
+    else:
+        raise ValueError('Choose scan or text.')
+    return [TextContent(type='text',text=encode(result))]
+
+@register_tool(mcp,PROFILE,structured_output=False)
 def clip_edit(path: str, start_s: float, end_s: float, action: str = 'preview', sentences: list[dict] | None = None, expected_revision: str | None = None, filename: str | None = None, confirm: bool = False, speech_reviewed: bool = False, layout: str = 'source', subject_box: list[float] | None = None, reframe_plan_id: str | None = None) -> list[TextContent | ImageContent]:
     """Preview clip with optional complete timestamped sentences, measured low-level padding and small opening image. Export reviewed start/end to a new MP4 in SEA_EXPORT_DIR only with user approval, source revision, filename, confirm=true and actual audio review when audio exists. Action reframe previews a subject_box; vertical_track requires matching reviewed plan ID. Use vertical_fit on failure. Action captions creates clip-relative SRT from complete timestamped sentences; filename omitted previews, otherwise requires confirmation, reviewed speech and source revision."""
     from .clip_edit import preview,export
@@ -442,7 +456,7 @@ def understand_video() -> str:
     """Investigate a full video using the host's own reasoning."""
     if PROFILE=='video':
         return ('Use video_session open/scan/status/query/close for multi-step investigation; compact_video_overview for one-off scans. Follow scan and query cursors. '
-                'For short clips use video_highlights rank/transcribe, then use clip_edit preview to verify candidate boundaries and visual hook. Export only on explicit user approval after audio review. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
+                'For screen recordings use screen_debug scan/text and verify visible states with frames before diagnosing code. For short clips use video_highlights rank/transcribe, then use clip_edit preview to verify candidate boundaries and visual hook. Export only on explicit user approval after audio review. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
                 'Use analyze_target for needed detail. Report unknowns and uninspected intervals. '
                 'Measurements are not semantic labels. Use only authorized local media.')
     return render('understand-full-video')

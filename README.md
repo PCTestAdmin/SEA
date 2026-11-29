@@ -10,7 +10,7 @@
 
 [![Stars](https://img.shields.io/github/stars/PCTestAdmin/SEA?style=flat-square&logo=github)](https://github.com/PCTestAdmin/SEA/stargazers)
 [![CI](https://github.com/PCTestAdmin/SEA/actions/workflows/test.yml/badge.svg)](https://github.com/PCTestAdmin/SEA/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.32.1-0e9fbd?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.33.0-0e9fbd?style=flat-square)](pyproject.toml)
 [![MIT](https://img.shields.io/badge/license-MIT-2bbfa8?style=flat-square)](LICENSE)
 [![MCP](https://img.shields.io/badge/protocol-MCP-64748b?style=flat-square)](https://modelcontextprotocol.io/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
@@ -148,6 +148,18 @@ Restart the agent. A persistent isolated installation using `pipx install git+ht
 </tr>
 </table>
 
+### SEA Debug · Turn a screen recording into a bug investigation
+
+```text
+Here is a screen recording of a bug in my app.
+Find when the UI changed, read visible error messages, and show
+the before/after evidence. Then inspect my code and help reproduce it.
+```
+
+Use `screen_debug` to scan small UI state changes, get timestamped changed regions and query visible diagnostic text at selected times using optional local Tesseract. SEA does not infer hidden clicks, keystrokes or code-level causes. The coding agent must inspect the actual project.
+
+[Screen debugging guide](docs/screen-debug.md) · [Regression tests](tests/test_screen_debug.py)
+
 ### Reproduce the evidence
 
 <img src="docs/assets/sea-demo.svg" width="100%" alt="Synthetic six-second fixture: black, white with a 440 Hz tone, and black again.">
@@ -179,7 +191,7 @@ flowchart LR
 
 | Mechanism | What it reduces |
 | :--- | :--- |
-| Lean video profile | 13 core tools instead of the full catalog; CI checks schema JSON size below 30% of full |
+| Lean video profile | 14 core tools instead of the full catalog; CI checks schema JSON size below 30% of full |
 | Compact scan | 2–16 KB JSON output budget; default 6 KB |
 | Adaptive frames | Controlled AVI/MP4 tests require under 25% of full contact-sheet pixels |
 | Session & cache | Reuse local compact evidence instead of repeatedly decoding or echoing measurement pages |
@@ -190,6 +202,7 @@ These are engineering constraints and controlled-test comparisons, not measured 
 
 | Area | What you can ask the agent to do |
 | :--- | :--- |
+| Screen recordings | Small UI changes, timestamped regions, selected diagnostic OCR and source-frame verification |
 | Video | Navigate time, candidate cuts, decoded frame ordinals, sampled motion, audio excerpts and coverage gaps |
 | Highlights & editing | Rank activity, use timestamped speech, review cuts, reframe selected motifs, export MP4 and SRT |
 | Audio | Measure digital levels, frequencies, spectra, compare recordings |
@@ -265,6 +278,7 @@ Yes, within file and duration limits. It uses bounded pages and continuation cur
 | [Video perception](docs/video-perception.md) | [Temporal index](docs/temporal-index.md) · [Visual search](docs/visual-search.md) |
 | [Low-token workflow](docs/low-token-video.md) | [Adaptive review](docs/adaptive-review.md) · [Agent workflows](docs/agent-workflows.md) |
 | [Audio & investigation](docs/acoustics.md) | [Investigation](docs/investigation.md) · [Survey](docs/survey.md) |
+| [SEA Debug](docs/screen-debug.md) | [Images](docs/images.md) · [Investigation](docs/investigation.md) |
 | [Images & spatial](docs/images.md) | [Spatial analysis](docs/spatial.md) · [Tracking](docs/tracking.md) |
 | [Optional local models](docs/video-understanding.md) | [Vision AI](docs/vision-ai.md) · [Open Vision](docs/open-vision.md) |
 | [Motion and sensors](docs/micro-motion.md) | [Displacement](docs/displacement.md) · [Signals](docs/signals.md) |

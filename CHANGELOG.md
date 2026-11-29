@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.0
+
+- Add SEA Debug: paginated model-free screen-recording state changes, normalized change regions, accumulated small changes, cross-page boundary observation and selected review times.
+- Add optional targeted Tesseract OCR for diagnostic or literal text matches at up to three selected timestamps, with bounded excerpts and explicit unavailable status. No inference of hidden actions or source-code causes.
+- Add MCP, workflow/skill, README and tests; retain low-token response design and no new Python dependency. Real application recordings and CI remain to be verified.
+
 ## 0.32.1
 
 - Reject raw SRT timing separators before plain-text sanitization; restores caption format regression test on all three platforms.
