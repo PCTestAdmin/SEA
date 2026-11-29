@@ -37,17 +37,23 @@ def quiet_bins(samples, origin):
 
 def contiguous_padding(samples,origin,anchor,direction):
     """Use only observed, contiguous quiet bins adjacent to the supplied boundary."""
-    quiet=quiet_bins(samples,origin)
     actual_end=origin+len(samples)/RATE
+    if direction=='before':
+        # Only align to the actual decoded end; short decoding cannot fake quiet coverage.
+        remainder=len(samples)%BIN
+        samples=samples[remainder:]
+        origin+=remainder/RATE
+    quiet=quiet_bins(samples,origin)
     if not origin<=anchor<=actual_end:
         return 0.
-    # At most one bin of quantization between boundary and a full observed bin.
+    # A partial bin at the anchor is not measured as quiet; fail conservatively.
     if direction=='before':
         at=anchor
         for a,b in reversed(quiet):
             if a>=anchor or b>anchor+1e-8:
                 continue
-            if at-b>BIN_S+1e-8:
+            # Do not bridge even one unobserved or active full bin.
+            if at-b>1e-8:
                 break
             at=a
         return min(PAD_S,max(0.,anchor-at))
@@ -55,7 +61,7 @@ def contiguous_padding(samples,origin,anchor,direction):
     for a,b in quiet:
         if b<=anchor or a<anchor-1e-8:
             continue
-        if a-at>BIN_S+1e-8:
+        if a-at>1e-8:
             break
         at=b
     return min(PAD_S,max(0.,at-anchor))
