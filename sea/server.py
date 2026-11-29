@@ -368,6 +368,13 @@ def compact_video_overview(path: str, cursor: int = 0, segment_seconds: int = 12
     from .compact_video import overview,encode
     return [TextContent(type='text',text=encode(overview(path,cursor,segment_seconds,max_segments,sample_fps,output_budget_bytes,expected_revision)))]
 
+@register_tool(mcp,PROFILE,structured_output=False)
+def video_session(action: str = 'status', session_id: str | None = None, path: str | None = None, cursor: int | None = None, segment_seconds: int = 12, sample_fps: int = 4, max_segments: int = 6, query: str = 'cuts', limit: int = 12, output_budget_bytes: int = 4000) -> list[TextContent]:
+    """Open authorized video, scan successive bounded segments locally, status, query stored cuts/review/audio/gaps/all, or close. Open takes path; other actions take session_id. Query cursor is segment index. Keep next_scan_cursor/next_cursor distinct; resume_cursor starts a new session. No semantic inference or disk writes."""
+    from .video_session import SESSIONS
+    from .compact_video import encode
+    return [TextContent(type='text',text=encode(SESSIONS.run(action,session_id,path,cursor,segment_seconds,sample_fps,max_segments,query,limit,output_budget_bytes)))]
+
 @register_tool(mcp,PROFILE)
 def summarize_video_scenes(evidence_pages: list[dict], offset: int = 0, limit: int = 20) -> dict:
     """Build a compact candidate-scene timeline from 1–16 analyzed video pages, with representative sample times, independent audio coverage and explicit unknown spans. No semantic inference."""
@@ -383,7 +390,7 @@ def investigate_media_evidence() -> str:
 def understand_video() -> str:
     """Investigate a full video using the host's own reasoning."""
     if PROFILE=='video':
-        return ('Use compact_video_overview first; follow next_cursor and expected_revision. '
+        return ('Use video_session open/scan/status/query/close for multi-step investigation; compact_video_overview for one-off scans. Follow scan and query cursors. '
                 'Inspect question-relevant frames or segments and listen only if supported. '
                 'Use analyze_target for needed detail. Report unknowns and uninspected intervals. '
                 'Measurements are not semantic labels. Use only authorized local media.')

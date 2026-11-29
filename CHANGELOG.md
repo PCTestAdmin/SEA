@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.27.0
+
+- Add REA-inspired in-process video investigation sessions: open, scan, status, query and close via one MCP tool. Keep compact measurements local; return progress and filtered cut times, review hints, audio or gaps without re-decoding on query.
+- Bound sessions to four, 512 rows and 512 KiB serialized row data each, with a 15-minute idle expiry, source authorization/revision checks, explicit continuation cursor and bounded JSON query output. No persistence or raw media storage.
+- Include in the lean video profile, update agent guidance and add real AVI, session lifecycle, source change, continuation and MCP tests. Actual host-token savings and cross-platform CI remain to be verified.
+
 ## 0.26.0
 
 - Add a bounded, process-local LRU for complete compact video segments. Reuse across cursors, budgets and page sizes; key by engine version, source revision and sampling settings. Recheck authorization/revision, avoid caching incomplete segments, cap payload size and entry count, expire after five minutes and allow disabling. No persistent media storage.
