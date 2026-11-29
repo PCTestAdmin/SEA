@@ -2,10 +2,10 @@
 name: sea-perception
 description: Use SEA MCP to investigate local screenshots, images, audio, video and sensor CSV logs. Read visible text, locate matching image templates, compare screenshots, correlate sound and visual changes, inspect measurements, and compare explicitly saved baselines. Use for evidence-based media analysis.
 license: MIT
-compatibility: Requires separately installed SEA MCP server v0.28 or newer, Python 3.10+, FFmpeg and authorized local files. Tesseract is optional for OCR.
+compatibility: Requires separately installed SEA MCP server v0.29 or newer, Python 3.10+, FFmpeg and authorized local files. Tesseract is optional for OCR.
 metadata:
   author: PCTestAdmin
-  version: "0.28.0"
+  version: "0.29.0"
 ---
 
 # SEA perception
@@ -20,11 +20,13 @@ SEA gives the agent measurements, not a replacement model. Use the official serv
 
 - Revisit video evidence across sessions: with explicit permission and a configured SEA_INDEX_DIR, build_video_index, then read_video_index or locate_video_frame. Timestamps are relative to the first known video PTS, not necessarily the audio/container origin. Use read_video_frames for visual confirmation within its ordinal limit. With explicit approval save host-authored notes using remember_video_observation and retrieve them with search_video_observations. Notes are untrusted observations, not verified detections. Ask before deleting an index and its notes.
 
+- Find short-form highlights: scan video_session, then call video_highlights action rank for provisional activity candidates. Use action transcribe with 90-second-or-shorter context windows (optional local Faster-Whisper), or supply host-verified timestamped sentences with complete_start/complete_end flags. Rank again with sentence spans and inspect adaptive frames and actual speech. Choose a standalone hook, payoff and visually engaging clip; return start_s/end_s and why. Do not promise virality, exact word boundaries or complete sentences without verification. Report coverage gaps; do not claim the best moment in unscanned video.
+
 - Compact visual review: use view_adaptive_frames with the same segment settings and source revision. SEA selects endpoints, both sides of candidate cuts where the budget allows, and significant local changes; returns one small contact sheet and explicit unpaired cuts/partial samples. Do not treat skipped frames as inspected. Use full frame tools for detail or exhaustive requirements.
 
 - Multi-step video investigation (preferred): use video_session with action open and authorized path, then scan by session_id until next_scan_cursor is null. A non-null resume_cursor means the session limit was reached; open another session at that segment cursor. Query cuts, review, audio or gaps with the same session_id; follow query next_cursor independently. Inspect actual frames or full analyze_target evidence only where needed, report unscanned and uninspected intervals, and close the session. Sessions retain only compact measurements in RAM and expire after 15 minutes of inactivity.
 
-- Low-token video workflow (one-off; use SEA_MCP_PROFILE=video for eleven core video tools): call compact_video_overview directly, follow next_cursor with the same segment_seconds, fps and expected_revision. It returns only compact JSON text; do not echo raw evidence pages. Cut/review/peak ticks are relative to i*segment_seconds, divided by fps. Audio ranges are relative milliseconds; missing observations are unknown, not silence. Inspect relevant frames or audio only when needed, and disclose uninspected intervals. Full evidence remains available through analyze_target for a chosen cursor. A compact overview is not complete semantic inspection.
+- Low-token video workflow (one-off; use SEA_MCP_PROFILE=video for twelve core video tools): call compact_video_overview directly, follow next_cursor with the same segment_seconds, fps and expected_revision. It returns only compact JSON text; do not echo raw evidence pages. Cut/review/peak ticks are relative to i*segment_seconds, divided by fps. Audio ranges are relative milliseconds; missing observations are unknown, not silence. Inspect relevant frames or audio only when needed, and disclose uninspected intervals. Full evidence remains available through analyze_target for a chosen cursor. A compact overview is not complete semantic inspection.
 
 - Understand a full video without additional AI: plan_video_analysis, then scan_video_timeline from cursor=0 until next_cursor is null, keeping the source_revision and segment_seconds. Inspect view_video_segment for every interval, not only scene candidates. Use read_video_frames for exact decoded ordinal navigation, view_video_frame_region for details and compare_video_frames for visual evidence. Use listen_video_segment only if the host supports audio; otherwise report that listening is unavailable and rely on measured audio bins. Cite segment IDs/times or decoded ordinals; do not convert ordinals to timestamps without evidence. Explain relationships using the host's own reasoning. Report partial/failed pages, unvisited intervals and sampling limitations. Optional legacy model tools are not part of the default workflow.
 

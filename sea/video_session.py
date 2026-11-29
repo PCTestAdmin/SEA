@@ -1,6 +1,7 @@
 """Bounded, in-process video investigation sessions; no raw media or disk writes."""
 from __future__ import annotations
 from dataclasses import dataclass, field
+from copy import deepcopy
 from secrets import token_hex
 from threading import RLock
 from time import monotonic
@@ -114,6 +115,11 @@ class Sessions:
                 'all_segment_rows_scanned':s.start==0 and s.end==s.total,
                 'all_sampled_measurements_complete':s.start==0 and s.end==s.total and bad==0 and gaps==0,
                 'note':'Sampled measurements, not semantic or native-frame coverage. Query stored rows; use analyze_target or frames for details.'}
+
+    def snapshot(self,session_id):
+        with self.lock:
+            self.run('status',session_id)
+            return deepcopy(self.sessions[session_id])
 
     def run(self,action='status',session_id=None,path=None,cursor=None,
             segment_seconds=12,sample_fps=4,max_segments=6,query='cuts',

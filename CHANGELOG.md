@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0
+
+- Add session-based highlight ranking using measured visual change, scene cuts and active audio. Return bounded, diverse clip proposals with start/end seconds, visual review hints and coverage issues, not virality predictions.
+- Constrain proposals to supplied complete sentence boundaries; optional local Faster-Whisper word-timestamp transcription provides punctuation-based candidate spans and marks edge fragments. No speech safety is inferred from loudness or silence. Host verifies sentence meaning, timestamps and imagery.
+- Add lean/full MCP tool, workflow and skill documentation, deterministic ranking, sentence validation, mocked speech provider, coverage and MCP tests. Actual ASR quality and real-world highlight relevance require further evaluation.
+
 ## 0.28.0
 
 - Add model-free adaptive visual review: select endpoints, candidate cut pairs and significant local changes from one sampled segment, with 2–8 frame budget and a single small contact sheet. Report approximate times, unpaired cuts, omitted motion counts, sample completeness and selected-frame gaps.

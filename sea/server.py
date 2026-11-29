@@ -382,6 +382,28 @@ def video_session(action: str = 'status', session_id: str | None = None, path: s
     from .compact_video import encode
     return [TextContent(type='text',text=encode(SESSIONS.run(action,session_id,path,cursor,segment_seconds,sample_fps,max_segments,query,limit,output_budget_bytes)))]
 
+@register_tool(mcp,PROFILE,structured_output=False)
+def video_highlights(session_id: str, action: str = 'rank', sentences: list[dict] | None = None, min_seconds: float = 12, max_seconds: float = 45, limit: int = 5, start_s: float | None = None, end_s: float | None = None) -> list[TextContent]:
+    """Find short clip candidates in a scanned video session. Rank uses visual/audio activity, optionally complete timestamped sentence spans (start_s,end_s,complete_start,complete_end,text). Transcribe uses optional local speech weights on a <=90s range. Unverified speech boundaries are not final cuts; host judges viral potential and verifies speech/images."""
+    from .video_session import SESSIONS
+    from .highlights import rank,transcript,number
+    from .compact_video import encode
+    from .video_understanding import source_revision
+    s=SESSIONS.snapshot(session_id)
+    p=resolve_media(s.path)
+    if action=='rank':
+        result=rank(s.rows,s.segment,s.fps,s.duration,sentences,min_seconds,max_seconds,limit)
+    elif action=='transcribe':
+        if not number(start_s) or not number(end_s) or not s.rows or not s.start*s.segment<=start_s<end_s<=s.rows[-1]['end_s']:
+            raise ValueError('Transcribe within the scanned range; include context around proposed boundaries.')
+        result=transcript(p,s.revision,start_s,end_s)
+    else:
+        raise ValueError('Choose rank or transcribe.')
+    if source_revision(p)!=s.revision:
+        raise RuntimeError('Video changed; open a new session.')
+    result.update(session_id=session_id,source_revision=s.revision)
+    return [TextContent(type='text',text=encode(result))]
+
 @register_tool(mcp,PROFILE)
 def summarize_video_scenes(evidence_pages: list[dict], offset: int = 0, limit: int = 20) -> dict:
     """Build a compact candidate-scene timeline from 1–16 analyzed video pages, with representative sample times, independent audio coverage and explicit unknown spans. No semantic inference."""
@@ -398,7 +420,7 @@ def understand_video() -> str:
     """Investigate a full video using the host's own reasoning."""
     if PROFILE=='video':
         return ('Use video_session open/scan/status/query/close for multi-step investigation; compact_video_overview for one-off scans. Follow scan and query cursors. '
-                'Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
+                'For short clips use video_highlights rank/transcribe, then verify sentence boundaries and visual hook. Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
                 'Use analyze_target for needed detail. Report unknowns and uninspected intervals. '
                 'Measurements are not semantic labels. Use only authorized local media.')
     return render('understand-full-video')

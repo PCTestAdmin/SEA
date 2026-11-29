@@ -13,7 +13,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-22b8cf?style=flat-square)](LICENSE)
 [![MCP](https://img.shields.io/badge/protocol-MCP-64748b?style=flat-square)](https://modelcontextprotocol.io/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
-[![Version](https://img.shields.io/badge/version-0.28.0%20prototype-0891b2?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.29.0%20prototype-0891b2?style=flat-square)](pyproject.toml)
 
 [Quick start](#quick-start) · [Showcase](#showcase) · [How it works](#how-it-works) · [Capabilities](#capabilities) · [Roadmap](#roadmap) · [FAQ](#faq)
 
@@ -293,6 +293,10 @@ Or call MCP `relate_video_events` with 1–16 v0.22 analysis envelopes; follow `
 
 [Event relations guide](docs/event-relations.md)
 
+### New in v0.29 — Short-form highlight finder
+
+`video_highlights` ranks candidate clips from a scanned video session using local visual change and audio activity. Supply timestamped sentence spans with complete_start/complete_end flags to constrain cut proposals to candidate sentence boundaries. An optional local Faster-Whisper word-timestamp transcription action provides approximate sentence spans without a vision model. Inspect adaptive frames, verify spoken context, then let the host choose a strong hook and payoff. Without transcript evidence, speech boundaries remain unverified; activity scores are not viral probabilities. [Highlight workflow](docs/highlights.md).
+
 ### New in v0.28 — Adaptive visual review
 
 `view_adaptive_frames` selects useful sampled frames locally and returns one small contact sheet instead of every sampled frame. It retains segment endpoints, prioritizes before/after cut pairs, then significant local pixel changes. Quiet sampled segments may return just two frames. The output reports selected timestamps, unpaired cut candidates, sample completeness and gaps between selected frames. Choose 2–8 frames per segment; no model or new dependency.
@@ -313,7 +317,7 @@ For video-focused agents, configure the optional `SEA_MCP_PROFILE=video` environ
 sea setup --client claude-desktop --media-root "/absolute/path/to/media" --profile video
 ```
 
-Apply after reviewing the preview; an existing different entry requires explicit `--replace`. Restart the client. The video profile registers only eleven core tools and one video prompt; full remains the default for compatibility. It does not register persistent writes or optional-model tools. The SDK integration test targets less than 30% of the full tool-schema JSON size, not a measured token count.
+Apply after reviewing the preview; an existing different entry requires explicit `--replace`. Restart the client. The video profile registers only twelve core tools and one video prompt; full remains the default for compatibility. It does not register persistent writes or optional-model tools. The SDK integration test targets less than 30% of the full tool-schema JSON size, not a measured token count.
 
 Repeated compact video scans now reuse complete segment measurements in a bounded, process-local LRU (128 entries, 256 KiB serialized payloads, five-minute TTL). No files or raw media are cached. Source revision and sampling settings are checked; incomplete segments are not cached. Disable with `SEA_SCAN_CACHE=off`. The cache saves repeated decoding within a running MCP process, not across separate CLI invocations.
 
@@ -427,6 +431,7 @@ SEA uses FFmpeg to decode selected local media and NumPy to calculate signal fea
 | `analyze_video_page` | Local clip descriptions and timed speech transcripts |
 | `view_adaptive_frames` | Small representative frame sheet with cut pairs and explicit sampling limitations |
 | `view_video_segment` | Timestamped ordered frame sheet for host vision |
+| `video_highlights` | Ranked clip candidates with optional timestamped sentence constraints |
 | `video_session` | Open, scan, query and close a bounded video investigation without raw evidence round trips |
 | `compact_video_overview` | Direct compact video scan with a strict JSON byte budget and cursor |
 | `summarize_video_scenes` | Candidate scenes, evidence-linked sample times and independent audio coverage |

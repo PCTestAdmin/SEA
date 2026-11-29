@@ -29,6 +29,6 @@ CI compares the actual serialized compact response on a controlled real AVI fixt
 
 ## Lean MCP tool discovery
 
-Set SEA_MCP_PROFILE=video before starting SEA or use `sea setup --profile video` with the normal client/media-root arguments. The eleven registered tools cover compact scanning, metadata, selected frames, audio and full detail. Full remains default; optional models, indexing and persistent writes are unavailable in the video profile. Restart the client after configuration changes. Tool-schema JSON size and model tokens are distinct.
+Set SEA_MCP_PROFILE=video before starting SEA or use `sea setup --profile video` with the normal client/media-root arguments. The twelve registered tools cover compact scanning, metadata, selected frames, audio and full detail. Full remains default; optional models, indexing and persistent writes are unavailable in the video profile. Restart the client after configuration changes. Tool-schema JSON size and model tokens are distinct.
 
 Use view_adaptive_frames before requesting full segment sheets when a compact visual review is sufficient; image pixel counts are not model-token estimates.
