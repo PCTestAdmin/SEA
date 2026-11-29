@@ -308,4 +308,5 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
                         return len(payload.encode('utf-8'))
         full=await inspect('full')
         lean=await inspect('video')
-        self.assertLess(lean,.30*full)
+        self.assertLess(lean,.30*full, f'video schema {lean} bytes / full {full} bytes')
+        self.assertLess(lean,15000, 'Video schema must remain below 15 KB.')

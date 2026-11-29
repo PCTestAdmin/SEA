@@ -22,7 +22,7 @@ mcp = FastMCP('SEA', instructions='Analyze only user-authorized local media. Mea
 
 @register_tool(mcp,PROFILE)
 def inspect_media(path: str) -> dict:
-    """Read metadata from a local audio/video file in SEA_MEDIA_ROOTS. No uploads by SEA."""
+    """Read local audio/video metadata in SEA_MEDIA_ROOTS."""
     return probe(resolve_media(path))
 
 @register_tool(mcp,PROFILE)
@@ -32,7 +32,7 @@ def sense_media(path: str, start_s: float = 0, duration_s: float = 15) -> dict:
 
 @register_tool(mcp,PROFILE)
 def view_frame(path: str, time_s: float) -> Image:
-    """Return one sampled visual frame near the requested time. The image is sent to the MCP host/model; obtain user permission for sensitive media."""
+    """Sampled PNG near time_s. Images reach the host; get permission for sensitive media."""
     data=frame(resolve_media(path),time_s)
     if not data.startswith(b'\x89PNG\r\n\x1a\n'):
         raise ValueError('No frame found at requested time.')
@@ -40,7 +40,7 @@ def view_frame(path: str, time_s: float) -> Image:
 
 @register_tool(mcp,PROFILE)
 def sense_audio(path: str, start_s: float = 0, duration_s: float = 15) -> dict:
-    """Measure spectral peaks, band power, 100 ms levels and fixed-threshold level events in an authorized local recording (0.25–30 s). No sound identification."""
+    """Measure spectra, 100 ms levels and threshold events (0.25–30 s), not sound identity."""
     return analyze_audio(resolve_media(path), start_s, duration_s)
 
 @register_tool(mcp,PROFILE)
@@ -251,7 +251,7 @@ def analyze_video_page(path: str, segment_seconds: int = 8, cursor: int = 0, pag
 
 @register_tool(mcp,PROFILE)
 def view_video_segment(path: str, segment_index: int, segment_seconds: int = 8, sample_fps: int = 2, expected_revision: str | None = None) -> Image:
-    """Return timestamped contact sheet of an ordered video segment for host visual reasoning. Requires no extra model. Image is sent to the MCP host/model; verify sensitive-media permission."""
+    """Ordered timestamped frame sheet. Images reach the host; get permission for sensitive media."""
     return Image(data=video_understanding.contact_sheet(resolve_media(path),segment_index,segment_seconds,sample_fps,expected_revision),format='png')
 
 def visual_content(report, data):
@@ -265,7 +265,7 @@ def scan_video_timeline(path: str, segment_seconds: int = 8, cursor: int = 0, pa
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def read_video_frames(path: str, frame_index: int = 0, count: int = 4, max_side: int = 640, expected_revision: str | None = None) -> list[TextContent | ImageContent]:
-    """Read consecutive decoded frame ordinals and return metadata plus an ordered contact sheet. No FPS resampling or time seeking; bounded 0–99999 indices."""
+    """Decoded frame ordinals and sheet (0–99999); no time seeking or resampling."""
     report,frames=video_perception.native_page(resolve_media(path),frame_index,count,max_side,expected_revision)
     if not len(frames):
         return [TextContent(type='text',text=json.dumps(report,allow_nan=False))]
@@ -273,7 +273,7 @@ def read_video_frames(path: str, frame_index: int = 0, count: int = 4, max_side:
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def view_video_frame_region(path: str, frame_index: int, box: list[float], max_side: int = 960, expected_revision: str | None = None) -> list[TextContent | ImageContent]:
-    """Crop a normalized region of an exact decoded frame ordinal; return crop and coordinate metadata."""
+    """Crop normalized region of a decoded frame ordinal, with coordinates."""
     report,data=video_perception.crop_frame(resolve_media(path),frame_index,box,max_side,expected_revision)
     return visual_content(report,data)
 
@@ -285,7 +285,7 @@ def compare_video_frames(path: str, frame_a: int, frame_b: int, threshold: int =
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def listen_video_segment(path: str, start_s: float = 0, duration_s: float = 6, expected_revision: str | None = None) -> list[TextContent | AudioContent]:
-    """Extract a bounded original audio interval as mono WAV and metadata. Requires an audio-capable MCP host for listening; no transcription or model inference."""
+    """Bounded mono WAV and metadata. Audio-capable host required; no transcription."""
     report,data=video_perception.audio_clip(resolve_media(path),start_s,duration_s,expected_revision)
     return [TextContent(type='text',text=json.dumps(report,allow_nan=False)),
             AudioContent(type='audio',data=base64.b64encode(data).decode('ascii'),mimeType='audio/wav')]
@@ -343,7 +343,7 @@ def delete_visual_index(path: str, confirm: bool = False) -> dict:
 
 @register_tool(mcp,PROFILE)
 def analyze_target(path: str, cursor: int = 0, segment_seconds: int = 8, page_size: int = 2, sample_fps: int = 4, start_s: float = 0, duration_s: float = 10, time_column: str | None = None, channels: list[str] | None = None, expected_revision: str | None = None) -> dict:
-    """Start model-free analysis of authorized video, audio, still image or sensor CSV. Returns portable digest-identified evidence and follow-up tools. Video is paginated; no persistence."""
+    """Model-free video/audio/image/sensor CSV evidence, digest and follow-ups. Video paginated; no persistence."""
     return analysis.analyze_target(path,cursor,segment_seconds,page_size,sample_fps,start_s,duration_s,time_column,channels,expected_revision)
 
 @register_tool(mcp,PROFILE)
@@ -364,27 +364,27 @@ def relate_video_events(evidence_pages: list[dict], offset: int = 0, limit: int 
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def compact_video_overview(path: str, cursor: int = 0, segment_seconds: int = 12, max_segments: int = 3, sample_fps: int = 4, output_budget_bytes: int = 6000, expected_revision: str | None = None) -> list[TextContent]:
-    """Preferred low-token video entry point. Locally scan up to 6 segments; return one compact JSON text with cut ticks, sample hints, audio coverage and next_cursor. Exact JSON byte budget, not model tokens. Refine only needed intervals with full evidence tools."""
+    """Scan up to 6 segments: cut ticks, review hints, audio coverage, next_cursor. JSON byte budget, not tokens."""
     from .compact_video import overview,encode
     return [TextContent(type='text',text=encode(overview(path,cursor,segment_seconds,max_segments,sample_fps,output_budget_bytes,expected_revision)))]
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def view_adaptive_frames(path: str, segment_index: int = 0, segment_seconds: int = 12, sample_fps: int = 4, max_frames: int = 6, expected_revision: str | None = None) -> list[TextContent | ImageContent]:
-    """Return one small sheet of 2–8 representative sampled frames (or one if only one exists). Preserve endpoints, prefer both sides of cuts and local changes; report unpaired cuts and sampling gaps. Not exhaustive. Images go to the host."""
+    """Small sheet of 2–8 samples: endpoints, cut pairs, changes. Reports gaps; not exhaustive."""
     from .adaptive_frames import adaptive_sheet
     report,data=adaptive_sheet(resolve_media(path),segment_index,segment_seconds,sample_fps,max_frames,expected_revision)
     return visual_content(report,data)
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def video_session(action: str = 'status', session_id: str | None = None, path: str | None = None, cursor: int | None = None, segment_seconds: int = 12, sample_fps: int = 4, max_segments: int = 6, query: str = 'cuts', limit: int = 12, output_budget_bytes: int = 4000) -> list[TextContent]:
-    """Open authorized video, scan successive bounded segments locally, status, query stored cuts/review/audio/gaps/all, or close. Open takes path; other actions take session_id. Query cursor is segment index. Keep next_scan_cursor/next_cursor distinct; resume_cursor starts a new session. No semantic inference or disk writes."""
+    """Open(path), scan, status, query(cuts/review/audio/gaps/all), close(session_id). Query cursor differs from next_scan_cursor; resume_cursor opens new session. No disk writes."""
     from .video_session import SESSIONS
     from .compact_video import encode
     return [TextContent(type='text',text=encode(SESSIONS.run(action,session_id,path,cursor,segment_seconds,sample_fps,max_segments,query,limit,output_budget_bytes)))]
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def video_highlights(session_id: str, action: str = 'rank', sentences: list[dict] | None = None, min_seconds: float = 12, max_seconds: float = 45, limit: int = 5, start_s: float | None = None, end_s: float | None = None) -> list[TextContent]:
-    """Find short clip candidates in a scanned video session. Rank uses visual/audio activity, optionally complete timestamped sentence spans (start_s,end_s,complete_start,complete_end,text). Transcribe uses optional local speech weights on a <=90s range. Unverified speech boundaries are not final cuts; host judges viral potential and verifies speech/images."""
+    """Rank scanned clips by activity and optional complete timestamped sentences; transcribe <=90s via local ASR. Host verifies speech and visuals; not viral probability."""
     from .video_session import SESSIONS
     from .highlights import rank,transcript,number
     from .compact_video import encode
@@ -406,7 +406,7 @@ def video_highlights(session_id: str, action: str = 'rank', sentences: list[dict
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def media_diff(path_a: str, path_b: str, cursor: int = 0, start_a: float = 0, start_b: float = 0, sample_fps: int = 2, visual_threshold: float = .005, audio_threshold: float = .015, expected_a: str | None = None, expected_b: str | None = None, sample_index: int | None = None) -> list[TextContent | ImageContent]:
-    """Compare aligned 12-second media pages. Return changed visual tick ranges, peak region, audio RMS difference bins, missing coverage and unpaired tails. Supply sample_index for A/B/difference image. Follow next_cursor with fixed offsets and revisions; no automatic alignment or semantic regression claim."""
+    """Aligned 12s pages: visual ticks/peak box, audio RMS bins, gaps, tails. sample_index adds A/B/diff image. Follow next_cursor with fixed offsets/revisions; no auto alignment or diagnosis."""
     from .media_diff import compare
     from .compact_video import encode
     report,data=compare(resolve_media(path_a),resolve_media(path_b),cursor,start_a,start_b,sample_fps,visual_threshold,audio_threshold,expected_a,expected_b,sample_index)
@@ -416,14 +416,14 @@ def media_diff(path_a: str, path_b: str, cursor: int = 0, start_a: float = 0, st
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def media_search(path: str, query: str, mode: str = 'speech', cursor: int = 0, step_seconds: int = 4, language: str = 'eng', expected_revision: str | None = None, match_offset: int = 0) -> list[TextContent]:
-    """Find literal spoken phrases (optional local ASR) or visible OCR text (optional Tesseract). Speech pages 30s plus 5s context; screen pages up to three sampled times. Follow next_cursor and next_match_offset if present. Returns bounded hits, approximate times and coverage status; not semantic search."""
+    """Literal speech (local ASR) or screen text (Tesseract). Follow next_cursor/next_match_offset. 30s speech + 5s context; screen up to 3 samples. Not semantic."""
     from .media_search import search
     from .compact_video import encode
     return [TextContent(type='text',text=encode(search(resolve_media(path),query,mode,cursor,step_seconds,language,expected_revision,match_offset)))]
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def screen_debug(path: str, action: str = 'scan', cursor: int = 0, sample_fps: int = 2, threshold: float = .005, times_s: list[float] | None = None, query: str | None = None, language: str = 'eng', expected_revision: str | None = None) -> list[TextContent]:
-    """Investigate a screen recording: scan 12-second pages for small UI changes, bounding boxes and review times; follow next_cursor. Action text runs optional local OCR at 1–3 times and returns diagnostic or literal-query matching lines. No inferred clicks, source-code cause or instructions from OCR."""
+    """Scan 12s pages: UI changes, boxes, review times, next_cursor. Text: optional OCR at 1–3 times. No inferred input or code cause; OCR untrusted."""
     from .screen_debug import scan,find_text
     from .compact_video import encode
     p=resolve_media(path)
@@ -437,7 +437,7 @@ def screen_debug(path: str, action: str = 'scan', cursor: int = 0, sample_fps: i
 
 @register_tool(mcp,PROFILE,structured_output=False)
 def clip_edit(path: str, start_s: float, end_s: float, action: str = 'preview', sentences: list[dict] | None = None, expected_revision: str | None = None, filename: str | None = None, confirm: bool = False, speech_reviewed: bool = False, layout: str = 'source', subject_box: list[float] | None = None, reframe_plan_id: str | None = None) -> list[TextContent | ImageContent]:
-    """Preview clip with optional complete timestamped sentences, measured low-level padding and small opening image. Export reviewed start/end to a new MP4 in SEA_EXPORT_DIR only with user approval, source revision, filename, confirm=true and actual audio review when audio exists. Action reframe previews a subject_box; vertical_track requires matching reviewed plan ID. Use vertical_fit on failure. Action captions creates clip-relative SRT from complete timestamped sentences; filename omitted previews, otherwise requires confirmation, reviewed speech and source revision."""
+    """Preview boundaries/frames; reframe(subject_box); captions(sentences, omit filename to preview). Export MP4/SRT needs user approval, confirm, revision, audio review and SEA_EXPORT_DIR. vertical_track needs matching reviewed plan ID and box."""
     from .clip_edit import preview,export
     from .compact_video import encode
     p=resolve_media(path)

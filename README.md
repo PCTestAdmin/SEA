@@ -10,7 +10,7 @@
 
 [![Stars](https://img.shields.io/github/stars/PCTestAdmin/SEA?style=flat-square&logo=github)](https://github.com/PCTestAdmin/SEA/stargazers)
 [![CI](https://github.com/PCTestAdmin/SEA/actions/workflows/test.yml/badge.svg)](https://github.com/PCTestAdmin/SEA/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.35.0-0e9fbd?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.35.1-0e9fbd?style=flat-square)](pyproject.toml)
 [![MIT](https://img.shields.io/badge/license-MIT-2bbfa8?style=flat-square)](LICENSE)
 [![MCP](https://img.shields.io/badge/protocol-MCP-64748b?style=flat-square)](https://modelcontextprotocol.io/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
@@ -215,7 +215,7 @@ flowchart LR
 
 | Mechanism | What it reduces |
 | :--- | :--- |
-| Lean video profile | 16 core tools instead of the full catalog; CI checks schema JSON size below 30% of full |
+| Lean video profile | 16 core tools instead of the full catalog; CI checks schema JSON size below 30% of full and 15 KB |
 | Compact scan | 2–16 KB JSON output budget; default 6 KB |
 | Adaptive frames | Controlled AVI/MP4 tests require under 25% of full contact-sheet pixels |
 | Session & cache | Reuse local compact evidence instead of repeatedly decoding or echoing measurement pages |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.35.1
+
+- Fix the video-profile schema budget regression by shortening MCP tool descriptions, without changing tool signatures, registrations or functionality. Preserve the existing <30% full-schema regression assertion and add an absolute 15,000-byte cap; report sizes on failure. These are serialized schema bytes, not measured model tokens.
+
 ## 0.35.0
 
 - Add SEA Diff: aligned 12-second comparisons of authorized audio/video recordings, explicit independent start offsets, compact changed visual tick ranges, peak changed region, half-second audio RMS difference ranges, unknown coverage and unmatched tails.

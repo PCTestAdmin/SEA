@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires separately installed SEA MCP server v0.35 or newer, Python 3.10+, FFmpeg and authorized local files. Tesseract is optional for OCR.
 metadata:
   author: PCTestAdmin
-  version: "0.35.0"
+  version: "0.35.1"
 ---
 
 # SEA perception
