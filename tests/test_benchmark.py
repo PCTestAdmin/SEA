@@ -12,6 +12,7 @@ from sea import benchmark as b
 from sea.analysis import analyze_target,audit_video_coverage
 from sea.engine import probe
 from sea.event_relations import relate
+from sea.adaptive_frames import adaptive_sheet
 
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -110,6 +111,14 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual([e['time_s'] for e in cuts],[2.,4.],json.dumps(r))
         self.assertTrue(all(any(link['kind']=='near_audio_transition' for link in e['relations'])
                             for e in cuts),json.dumps({'relations':r,'segments':rows}))
+
+    def test_real_mp4_adaptive_sheet(self):
+        r,_=adaptive_sheet(self.root/'demo.mp4')
+        self.assertEqual(r['visual_status'],'sampled')
+        self.assertEqual(r['sampled_frames'],24)
+        self.assertEqual(r['selected_times_s'],[0,1.75,2,3.75,4,5.75])
+        self.assertEqual(r['selection']['unpaired_cut_ticks'],[])
+        self.assertLess(r['sheet_pixels'],.25*r['full_sheet_pixels_same_samples'])
 
     def test_cli(self):
         out=self.root/'frozen'

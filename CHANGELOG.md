@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.0
+
+- Add model-free adaptive visual review: select endpoints, candidate cut pairs and significant local changes from one sampled segment, with 2–8 frame budget and a single small contact sheet. Report approximate times, unpaired cuts, omitted motion counts, sample completeness and selected-frame gaps.
+- Include the tool in full and lean video MCP profiles, workflow prompts and agent skill. Add deterministic selection, dense cut, partial-sample, real AVI/MP4 and MCP tests. Gate output pixels against the existing full contact sheet (<25% on controlled clips). No new dependency or claim of measured model-token savings.
+
 ## 0.27.0
 
 - Add REA-inspired in-process video investigation sessions: open, scan, status, query and close via one MCP tool. Keep compact measurements local; return progress and filtered cut times, review hints, audio or gaps without re-decoding on query.

@@ -7,7 +7,7 @@ The inspiration is REA's local tool-driven investigation model, applied to media
 1. Call video_session with action=open, path=an authorized absolute local video path, segment_seconds=12 and sample_fps=4. Save the session_id.
 2. Call action=scan with session_id and max_segments=6 until next_scan_cursor is null. Each result reports the scanned segment/time range, candidate cuts, incomplete segments and audio-gap count, not raw measurement rows.
 3. Call action=query with session_id and query=cuts, review, audio, gaps or all. Optional limit=1–20 and output_budget_bytes=2048–16000; follow next_cursor. The cursor is the absolute segment index, not an event offset. Queries never decode media again. Audio ranges are relative milliseconds; unknown is not silence.
-4. Inspect actual source images, audio or detailed evidence using existing tools. For analyze_target use row i as cursor, the session's segment_seconds, fps and source_revision as expected_revision. Cut/review times are approximate sample times, not native frame ordinals.
+4. Use view_adaptive_frames for a compact visual review, then inspect actual source images, audio or detailed evidence using existing tools. For analyze_target use row i as cursor, the session's segment_seconds, fps and source_revision as expected_revision. Cut/review times are approximate sample times, not native frame ordinals.
 5. Call action=close with session_id.
 
 ## Boundaries

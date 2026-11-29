@@ -369,6 +369,13 @@ def compact_video_overview(path: str, cursor: int = 0, segment_seconds: int = 12
     return [TextContent(type='text',text=encode(overview(path,cursor,segment_seconds,max_segments,sample_fps,output_budget_bytes,expected_revision)))]
 
 @register_tool(mcp,PROFILE,structured_output=False)
+def view_adaptive_frames(path: str, segment_index: int = 0, segment_seconds: int = 12, sample_fps: int = 4, max_frames: int = 6, expected_revision: str | None = None) -> list[TextContent | ImageContent]:
+    """Return one small sheet of 2–8 representative sampled frames (or one if only one exists). Preserve endpoints, prefer both sides of cuts and local changes; report unpaired cuts and sampling gaps. Not exhaustive. Images go to the host."""
+    from .adaptive_frames import adaptive_sheet
+    report,data=adaptive_sheet(resolve_media(path),segment_index,segment_seconds,sample_fps,max_frames,expected_revision)
+    return visual_content(report,data)
+
+@register_tool(mcp,PROFILE,structured_output=False)
 def video_session(action: str = 'status', session_id: str | None = None, path: str | None = None, cursor: int | None = None, segment_seconds: int = 12, sample_fps: int = 4, max_segments: int = 6, query: str = 'cuts', limit: int = 12, output_budget_bytes: int = 4000) -> list[TextContent]:
     """Open authorized video, scan successive bounded segments locally, status, query stored cuts/review/audio/gaps/all, or close. Open takes path; other actions take session_id. Query cursor is segment index. Keep next_scan_cursor/next_cursor distinct; resume_cursor starts a new session. No semantic inference or disk writes."""
     from .video_session import SESSIONS
@@ -391,7 +398,7 @@ def understand_video() -> str:
     """Investigate a full video using the host's own reasoning."""
     if PROFILE=='video':
         return ('Use video_session open/scan/status/query/close for multi-step investigation; compact_video_overview for one-off scans. Follow scan and query cursors. '
-                'Inspect question-relevant frames or segments and listen only if supported. '
+                'Use view_adaptive_frames for compact visual review; inspect full segments or native frames when needed. Listen only if supported. '
                 'Use analyze_target for needed detail. Report unknowns and uninspected intervals. '
                 'Measurements are not semantic labels. Use only authorized local media.')
     return render('understand-full-video')
