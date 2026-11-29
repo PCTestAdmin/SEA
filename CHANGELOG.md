@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.32.1
+
+- Reject raw SRT timing separators before plain-text sanitization; restores caption format regression test on all three platforms.
+
 ## 0.32.0
 
 - Redesign the project landing page around real agent workflows, an original SEA visual identity, concise quick start, reproducible examples, honest resource metrics and a dedicated tool catalog.

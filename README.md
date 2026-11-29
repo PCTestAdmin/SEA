@@ -10,7 +10,7 @@
 
 [![Stars](https://img.shields.io/github/stars/PCTestAdmin/SEA?style=flat-square&logo=github)](https://github.com/PCTestAdmin/SEA/stargazers)
 [![CI](https://github.com/PCTestAdmin/SEA/actions/workflows/test.yml/badge.svg)](https://github.com/PCTestAdmin/SEA/actions/workflows/test.yml)
-[![Version](https://img.shields.io/badge/version-0.32.0-0e9fbd?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.32.1-0e9fbd?style=flat-square)](pyproject.toml)
 [![MIT](https://img.shields.io/badge/license-MIT-2bbfa8?style=flat-square)](LICENSE)
 [![MCP](https://img.shields.io/badge/protocol-MCP-64748b?style=flat-square)](https://modelcontextprotocol.io/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)

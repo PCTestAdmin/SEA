@@ -27,6 +27,8 @@ def build_srt(spans,start,end):
             continue
         if a<start or b>end or not cs or not ce:
             raise ValueError('A caption crosses a clip boundary or is an incomplete speech span; review the transcript.')
+        if '-->' in text:
+            raise ValueError('Caption contains an SRT timing separator.')
         # Keep plain text; strip formatting/control characters, never accept raw SRT markup.
         plain=' '.join(''.join(' ' if unicodedata.category(c).startswith('C') or c in '<>{}' else c
                                for c in text).split())
